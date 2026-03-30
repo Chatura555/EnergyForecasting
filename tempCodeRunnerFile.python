@@ -1,0 +1,21 @@
+def sliding_windows_average(nums, k):
+    result = []
+    windows_sum = 0
+    start = 0
+    
+    for end in range(len(nums)):
+        windows_sum += nums[end]
+        
+        if end - start + 1 == k:
+            result.append(windows_sum / k)
+            windows_sum -= nums[start]
+            start += 1
+            
+    return result
+
+numbers = [1, 3, 7, 9]      
+k = 3
+
+averages = sliding_windows_average(numbers, k)
+print(averages)
+               
